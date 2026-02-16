@@ -1,0 +1,228 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "ng12-shell": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        },
+        "@schematics/angular:application": {
+          "strict": true
+        }
+      },
+      "root": "projects/ng12-shell",
+      "sourceRoot": "projects/ng12-shell/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "ngx-build-plus:browser",
+          "options": {
+            "outputPath": "dist/ng12-shell",
+            "index": "projects/ng12-shell/src/index.html",
+            "main": "projects/ng12-shell/src/main.ts",
+            "polyfills": "projects/ng12-shell/src/polyfills.ts",
+            "tsConfig": "projects/ng12-shell/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "projects/ng12-shell/src/favicon.ico",
+              "projects/ng12-shell/src/assets"
+            ],
+            "styles": [
+              "projects/ng12-shell/src/styles.scss"
+            ],
+            "scripts": [],
+            "extraWebpackConfig": "projects/ng12-shell/webpack.config.js"
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "1mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",
+                  "maximumError": "4kb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "projects/ng12-shell/src/environments/environment.ts",
+                  "with": "projects/ng12-shell/src/environments/environment.prod.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "ngx-build-plus:dev-server",
+          "options": {
+            "port": 4302,
+						"host": "0.0.0.0",
+						"poll": 2000,
+            "extraWebpackConfig": "projects/ng12-shell/webpack.config.js"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "ng12-shell:build:production"
+            },
+            "development": {
+              "browserTarget": "ng12-shell:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "ng12-shell:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/ng12-shell/src/test.ts",
+            "polyfills": "projects/ng12-shell/src/polyfills.ts",
+            "tsConfig": "projects/ng12-shell/tsconfig.spec.json",
+            "karmaConfig": "projects/ng12-shell/karma.conf.js",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "projects/ng12-shell/src/favicon.ico",
+              "projects/ng12-shell/src/assets"
+            ],
+            "styles": [
+              "projects/ng12-shell/src/styles.scss"
+            ],
+            "scripts": []
+          }
+        }
+      }
+    },
+    "mfe-classes": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        },
+        "@schematics/angular:application": {
+          "strict": true
+        }
+      },
+      "root": "projects/mfe-classes",
+      "sourceRoot": "projects/mfe-classes/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "ngx-build-plus:browser",
+          "options": {
+            "outputPath": "dist/mfe-classes",
+            "index": "projects/mfe-classes/src/index.html",
+            "main": "projects/mfe-classes/src/main.ts",
+            "polyfills": "projects/mfe-classes/src/polyfills.ts",
+            "tsConfig": "projects/mfe-classes/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "projects/mfe-classes/src/favicon.ico",
+              "projects/mfe-classes/src/assets"
+            ],
+            "styles": [
+              "projects/mfe-classes/src/styles.scss"
+            ],
+            "scripts": [],
+            "extraWebpackConfig": "projects/mfe-classes/webpack.config.js"
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "1mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",
+                  "maximumError": "4kb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "projects/mfe-classes/src/environments/environment.ts",
+                  "with": "projects/mfe-classes/src/environments/environment.prod.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "ngx-build-plus:dev-server",
+          "options": {
+            "port": 4303,
+						"host": "0.0.0.0",
+						"poll": 2000,
+            "extraWebpackConfig": "projects/mfe-classes/webpack.config.js"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "mfe-classes:build:production"
+            },
+            "development": {
+              "browserTarget": "mfe-classes:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "mfe-classes:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/mfe-classes/src/test.ts",
+            "polyfills": "projects/mfe-classes/src/polyfills.ts",
+            "tsConfig": "projects/mfe-classes/tsconfig.spec.json",
+            "karmaConfig": "projects/mfe-classes/karma.conf.js",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "projects/mfe-classes/src/favicon.ico",
+              "projects/mfe-classes/src/assets"
+            ],
+            "styles": [
+              "projects/mfe-classes/src/styles.scss"
+            ],
+            "scripts": []
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "ng12-shell"
+}
